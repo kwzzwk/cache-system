@@ -1,0 +1,46 @@
+# An experimental, minimal cache system for Go
+
+
+## Requirements
+
+Go Version 1.27.1 or later (see [go.mod](./go.mod)).
+
+## Installation
+
+Install [Go](https://go.dev/), then run this in your Go module:
+
+```sh
+go get github.com/kwzzwk/cache-system
+```
+
+## Usage
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/kwzzwk/cache-system"
+)
+
+func main() {
+
+	cache := cache.New[any]()
+	cache.Set("example_1", "example_id_1", 0)
+
+	if val, ok := cache.Get("example_1"); ok {
+		data, err := cache.AsJSON(val)
+		if err != nil {
+			// do whatever
+			return
+		}
+		fmt.Println(string(data))
+	}
+}
+```
+See the [examples](https://github.com/kwzzwk/cache-system/tree/main/examples) for more.
+
+## License
+
+[MIT](./LICENSE)
