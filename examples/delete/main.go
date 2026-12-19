@@ -17,5 +17,5 @@ func main() {
 		// do whatever
 		return
 	}
-	fmt.Println("Deleted: ", string(data))
+	fmt.Println("Deleted: ", data)
 }

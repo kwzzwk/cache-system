@@ -94,9 +94,9 @@ func (c *Cache[T]) Update(key string, update func(*T)) bool {
 	return true
 }
 
-func (c *Cache[T]) AsJSON(value any) ([]byte, error) {
+func (c *Cache[T]) AsJSON(value any) (string, error) {
 	data, err := json.MarshalIndent(value, "", "    ")
-	return data, err
+	return string(data), err
 }
 
 func (c *Cache[T]) DeleteExpired() int {
