@@ -66,13 +66,13 @@ func (c *Cache[T]) GetMulti(keys []string) map[string]T {
 	return values
 }
 
-func (c *Cache[T]) Delete(key string) T {
+func (c *Cache[T]) Delete(key string) Item[T] {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	var data = c.items[key]
 	delete(c.items, key)
 
-	return data.Value
+	return data
 }
 
 func (c *Cache[T]) Update(key string, update func(*T)) bool {
