@@ -1,4 +1,4 @@
-﻿To test this run thin command
+﻿To test this run this command
 
 ```cmd
 go run .\examples\delete\.
