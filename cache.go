@@ -33,23 +33,28 @@ func (c *Cache[T]) Set(key string, value T, ttl time.Duration) {
 	}
 }
 
-func (c *Cache[T]) Get(key string) (T, bool) {
+// Get retrieves the item for the given key
+// If the item does not exist or has expired, it deletes any expired entry
+// and returns the zero value along with false.
+func (c *Cache[T]) Get(key string) (Item[T], bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	item, found := c.items[key]
+	var zero Item[T]
 	if !found {
-		var zero T
 		return zero, false
 	}
 	if !item.Expiration.IsZero() && !time.Now().Before(item.Expiration) {
 		delete(c.items, key)
-		var zero T
 		return zero, false
 	}
 
-	return item.Value, true
+	return item, true
 }
 
+// GetMulti returnsa map of items for the given keys
+// Neither expired or nonexistent items are included in the returned map,
+// and any expired items encoutered are deleted from the cache.
 func (c *Cache[T]) GetMulti(keys []string) map[string]Item[T] {
 	c.mu.Lock()
 	defer c.mu.Unlock()

@@ -11,6 +11,6 @@ type Cache[T any] struct {
 }
 
 type Item[T any] struct {
-	Value      T
-	Expiration time.Time
+	Value      T         `json:"value"`
+	Expiration time.Time `json:"expiration"`
 }
