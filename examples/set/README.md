@@ -6,8 +6,6 @@ To test this run thin command
 go run .\examples\set\.
 ```
 
-## Main.go
-
 <!-- MAIN-GO-START -->
 ```go
 package main
