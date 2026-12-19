@@ -50,17 +50,17 @@ func (c *Cache[T]) Get(key string) (T, bool) {
 	return item.Value, true
 }
 
-func (c *Cache[T]) GetMulti(keys []string) map[string]T {
+func (c *Cache[T]) GetMulti(keys []string) map[string]Item[T] {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	values := make(map[string]T, len(keys))
+	values := make(map[string]Item[T], len(keys))
 	for _, key := range keys {
 		if item, ok := c.items[key]; ok {
 			if !item.Expiration.IsZero() && !time.Now().Before(item.Expiration) {
 				delete(c.items, key)
 				continue
 			}
-			values[key] = item.Value
+			values[key] = item
 		}
 	}
 	return values
