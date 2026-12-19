@@ -9,7 +9,7 @@ go run .\examples\set\.
 ## Main.go
 
 <!-- MAIN-GO-START -->
-``go
+```go
 package main
 
 import (
@@ -42,5 +42,7 @@ func main() {
 	}
 }
 
-``
+```
 <!-- MAIN-GO-END -->
+
+

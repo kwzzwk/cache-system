@@ -5,7 +5,7 @@ go run .\examples\get\.
 ```
 
 <!-- MAIN-GO-START -->
-``go
+```go
 package main
 
 import (
@@ -28,5 +28,7 @@ func main() {
 	}
 }
 
-``
+```
 <!-- MAIN-GO-END -->
+
+

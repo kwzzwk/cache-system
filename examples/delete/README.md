@@ -5,7 +5,7 @@ go run .\examples\delete\.
 ```
 
 <!-- MAIN-GO-START -->
-``go
+```go
 package main
 
 import (
@@ -28,5 +28,7 @@ func main() {
 	fmt.Println("Deleted: ", data)
 }
 
-``
+```
 <!-- MAIN-GO-END -->
+
+

@@ -5,7 +5,7 @@ go run .\examples\deleteexpired\.
 ```
 
 <!-- MAIN-GO-START -->
-``go
+```go
 package main
 
 import (
@@ -38,5 +38,7 @@ func main() {
 	fmt.Println("Remaining items: ", data)
 }
 
-``
+```
 <!-- MAIN-GO-END -->
+
+
