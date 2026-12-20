@@ -11,7 +11,7 @@ func New[T any]() *Cache[T] {
 	}
 }
 
-func (c *Cache[T]) Set(key string, value T, ttl time.Duration) {
+func (c *Cache[T]) Set(key string, value T, ttl time.Duration) Item[T] {
 
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -24,13 +24,14 @@ func (c *Cache[T]) Set(key string, value T, ttl time.Duration) {
 			Value:      value,
 			Expiration: expiration,
 		}
-		return
+		return c.items[key]
 	}
 
 	c.items[key] = Item[T]{
 		Value:      value,
 		Expiration: expiration,
 	}
+	return c.items[key]
 }
 
 // Get retrieves the item for the given key
