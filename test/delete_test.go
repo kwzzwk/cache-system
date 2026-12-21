@@ -26,7 +26,7 @@ func TestDeleteExpiredItems(t *testing.T) {
 	cache.Set("test_key", 1, 0)
 	cache.Set("test_key_2", 2, 10*time.Millisecond)
 
-	time.Sleep(15 * time.Millisecond)
+	time.Sleep(11 * time.Millisecond)
 
 	deleted := cache.DeleteExpired()
 	if deleted != 1 {

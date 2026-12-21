@@ -5,10 +5,21 @@ import (
 	"time"
 )
 
-func New[T any]() *Cache[T] {
-	return &Cache[T]{
+func New[T any](cleanupInterval ...time.Duration) *Cache[T] {
+
+	interval := 1 * time.Minute
+
+	if len(cleanupInterval) > 0 {
+		interval = cleanupInterval[0]
+	}
+
+	cache := &Cache[T]{
 		items: make(map[string]Item[T]),
 	}
+
+	go cache.StartCleanup(interval)
+
+	return cache
 }
 
 func (c *Cache[T]) Set(key string, value T, ttl time.Duration) Item[T] {
@@ -117,6 +128,17 @@ func (c *Cache[T]) DeleteExpired() int {
 			deletedCound++
 		}
 	}
-
 	return deletedCound
+}
+
+func (c *Cache[T]) StartCleanup(interval time.Duration) {
+	ticker := time.NewTicker(interval)
+
+	go func() {
+		defer ticker.Stop()
+
+		for range ticker.C {
+			c.DeleteExpired()
+		}
+	}()
 }

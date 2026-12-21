@@ -2,6 +2,7 @@ package test
 
 import (
 	"testing"
+	"time"
 
 	"github.com/kwzzwk/cache-system"
 )
@@ -21,7 +22,7 @@ func TestGetReturnsStoredValues(t *testing.T) {
 }
 
 func TestGetMutlipleValues(t *testing.T) {
-	cache := cache.New[string]()
+	cache := cache.New[string](30 * time.Second)
 
 	cache.Set("test_key", "a", 0)
 	cache.Set("test_key_2", "b", 0)
