@@ -25,8 +25,9 @@ import (
 )
 
 func main() {
-
-	cache := cache.New[any]()
+	// We can specify inverval for cache cleanup
+	// if we don't specify it, interval is 1 minute.
+	cache := cache.New[any](30*time.Second)
 	cache.Set("example_1", "example_id_1", 0)
 
 	if val, ok := cache.Get("example_1"); ok {
