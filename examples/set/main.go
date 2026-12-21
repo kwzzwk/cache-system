@@ -20,6 +20,7 @@ func main() {
 		// you can set cached items to expire when ever you want,
 		// but in this case we are using 0 as i don't want it to expire.
 	}, 0)
+
 	data, err := cache.AsJSON(val)
 	if err != nil {
 		return
