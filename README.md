@@ -21,13 +21,13 @@ package main
 import (
 	"fmt"
 	"time"
-	
+
 	"github.com/kwzzwk/cache-system"
 )
 
 func main() {
-	// We can specify inverval for cache cleanup
-	// if we don't specify it, interval is 1 minute.
+	// We can specify an inverval for cache cleanup.
+	// if we don't specify it, the interval is 1 minute.
 	cache := cache.New[any](30*time.Second)
 	cache.Set("example_1", "example_id_1", 0)
 
