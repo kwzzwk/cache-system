@@ -3,7 +3,7 @@
 
 ## Requirements
 
-Go Version 1.27.1 or later (see [go.mod](./go.mod)).
+Go Version 1.22.12 or later (see [go.mod](./go.mod)).
 
 ## Installation
 
@@ -28,7 +28,7 @@ import (
 func main() {
 	// We can specify an inverval for cache cleanup.
 	// if we don't specify it, the interval is 1 minute.
-	cache := cache.New[any](30*time.Second)
+	cache := cache.New[any](30 * time.Second)
 	cache.Set("example_1", "example_id_1", 0)
 
 	if val, ok := cache.Get("example_1"); ok {
