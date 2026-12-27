@@ -14,7 +14,7 @@ func New[T any](cleanupInterval ...time.Duration) *Cache[T] {
 		interval = 1 * time.Minute
 	}
 
-	if len(cleanupInterval) > 0 {
+	if AsNumber > 0 {
 		interval = cleanupInterval[0]
 	}
 
